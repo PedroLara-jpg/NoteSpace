@@ -1,0 +1,113 @@
+:root {
+  --bg: #f6f5f2;
+  --superficie: #ffffff;
+  --superficie-2: #efede8;
+  --borda: #e3e0d9;
+  --texto: #1d1b18;
+  --texto-suave: #6b665e;
+  --texto-fraco: #9a948a;
+
+  --acento: #4a5bd4;
+  --acento-forte: #3a4abf;
+  --acento-suave: rgba(74, 91, 212, 0.12);
+  --sobre-acento: #ffffff;
+
+  --perigo: #c53030;
+  --perigo-suave: rgba(197, 48, 48, 0.1);
+  --sucesso: #2f7d4f;
+  --sucesso-suave: rgba(47, 125, 79, 0.1);
+
+  --sombra: 0 1px 2px rgba(29, 27, 24, 0.04), 0 8px 24px -8px rgba(29, 27, 24, 0.12);
+  --sombra-forte: 0 24px 48px -12px rgba(29, 27, 24, 0.28);
+
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --raio: 10px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141519;
+    --superficie: #1c1e23;
+    --superficie-2: #262830;
+    --borda: #2e3139;
+    --texto: #ecebe8;
+    --texto-suave: #a5a29b;
+    --texto-fraco: #75726c;
+
+    --acento: #8d9bff;
+    --acento-forte: #a5b0ff;
+    --acento-suave: rgba(141, 155, 255, 0.14);
+    --sobre-acento: #10122a;
+
+    --perigo: #f27a7a;
+    --perigo-suave: rgba(242, 122, 122, 0.12);
+    --sucesso: #5ccf8b;
+    --sucesso-suave: rgba(92, 207, 139, 0.12);
+
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    --sombra-forte: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--texto);
+  font-family: var(--fonte);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--texto);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
