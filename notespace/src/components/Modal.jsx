@@ -1,7 +1,6 @@
 import { useEffect, useId } from 'react';
 import { IconeFechar } from './Icones';
 
-
 export default function Modal({
   titulo,
   children,
@@ -19,7 +18,6 @@ export default function Modal({
     return () => document.removeEventListener('keydown', aoTeclar);
   }, [onFechar, bloqueado]);
 
-  // Impede a rolagem da página ao fundo enquanto o modal está aberto.
   useEffect(() => {
     const overflowAnterior = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

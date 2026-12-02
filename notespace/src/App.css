@@ -101,7 +101,6 @@
   text-decoration: underline;
 }
 
-/* ===== Campos ===== */
 .campo {
   display: flex;
   flex-direction: column;
@@ -138,7 +137,6 @@ textarea.entrada {
   line-height: 1.6;
 }
 
-/* ===== Alertas e carregamento ===== */
 .alerta {
   padding: 10px 12px;
   border-radius: var(--raio);
@@ -174,7 +172,6 @@ textarea.entrada {
   place-items: center;
 }
 
-/* ===== Marca ===== */
 .marca {
   display: inline-flex;
   align-items: center;
@@ -194,7 +191,6 @@ textarea.entrada {
   color: var(--sobre-acento);
 }
 
-/* ===== Tela de login ===== */
 .auth {
   flex: 1;
   display: grid;
@@ -237,7 +233,6 @@ textarea.entrada {
   text-align: center;
 }
 
-/* ===== Cabeçalho ===== */
 .cabecalho {
   position: sticky;
   top: 0;
@@ -287,7 +282,6 @@ textarea.entrada {
   white-space: nowrap;
 }
 
-/* ===== Painel ===== */
 .painel {
   display: flex;
   flex-direction: column;
@@ -316,7 +310,6 @@ textarea.entrada {
   font-size: 0.9rem;
 }
 
-/* ===== Pesquisa ===== */
 .busca {
   position: relative;
   display: flex;
@@ -344,7 +337,6 @@ textarea.entrada {
   min-width: 34px;
 }
 
-/* ===== Cards de notas ===== */
 .grade-notas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -420,7 +412,6 @@ textarea.entrada {
   gap: 2px;
 }
 
-/* Esqueleto de carregamento */
 .nota-esqueleto {
   gap: 12px;
 }
@@ -432,7 +423,6 @@ textarea.entrada {
   animation: pulsar 1.4s ease-in-out infinite;
 }
 
-/* ===== Estados vazio e erro ===== */
 .estado-vazio,
 .estado-erro {
   display: flex;
@@ -468,7 +458,6 @@ textarea.entrada {
   color: var(--acento);
 }
 
-/* ===== Modal ===== */
 .modal-fundo {
   position: fixed;
   inset: 0;
@@ -535,7 +524,6 @@ textarea.entrada {
   overflow-wrap: anywhere;
 }
 
-/* ===== Toast ===== */
 .toasts {
   position: fixed;
   bottom: 24px;
@@ -587,7 +575,277 @@ textarea.entrada {
   opacity: 1;
 }
 
-/* ===== Animações ===== */
+.btn-google {
+  margin-top: 24px;
+}
+
+.auth-divisor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  color: var(--texto-fraco);
+  font-size: 0.8125rem;
+}
+.auth-divisor::before,
+.auth-divisor::after {
+  flex: 1;
+  height: 1px;
+  background: var(--borda);
+  content: '';
+}
+.auth-divisor + .auth-form {
+  margin-top: 20px;
+}
+
+img.avatar {
+  object-fit: cover;
+}
+
+.abas {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.aba:hover {
+  color: var(--texto);
+}
+.aba-ativa,
+.aba-ativa:hover {
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.painel-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.painel-secao[hidden] {
+  display: none;
+}
+
+.clima {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.clima-form {
+  display: flex;
+  gap: 10px;
+}
+.clima-form .busca {
+  flex: 1;
+}
+.clima-form .btn {
+  height: 46px;
+}
+
+.clima-historico {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.clima-historico-rotulo {
+  color: var(--texto-fraco);
+  font-size: 0.8125rem;
+}
+
+.chip {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.chip:hover:not(:disabled) {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+.chip:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.clima-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.15s;
+}
+.clima-resultado[aria-busy='true'] {
+  opacity: 0.65;
+}
+
+.clima-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--superficie);
+  animation: surgir 0.2s ease-out;
+}
+
+.clima-local {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.clima-principal {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.clima-icone-grande {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  background: var(--acento-suave);
+  color: var(--acento);
+}
+
+.clima-temperatura {
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.clima-temperatura span {
+  margin-left: 2px;
+  color: var(--texto-suave);
+  font-size: 1.5rem;
+  font-weight: 550;
+  vertical-align: top;
+}
+
+.clima-condicao {
+  margin-top: 6px;
+  color: var(--texto-suave);
+  font-size: 1.0625rem;
+}
+
+.clima-detalhes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+.clima-detalhes div {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+}
+.clima-detalhes dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+.clima-detalhes dd {
+  margin: 4px 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.clima-atualizado {
+  color: var(--texto-fraco);
+  font-size: 0.8125rem;
+}
+
+.clima-subtitulo {
+  margin-bottom: 12px;
+  font-size: 1.125rem;
+}
+
+.clima-previsao {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clima-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+  text-align: center;
+  animation: surgir 0.2s ease-out;
+}
+
+.clima-dia-nome {
+  font-weight: 650;
+}
+
+.clima-dia-data {
+  color: var(--texto-fraco);
+  font-size: 0.8125rem;
+}
+
+.clima-dia-icone {
+  margin: 6px 0;
+  color: var(--acento);
+}
+
+.clima-dia-temp {
+  display: flex;
+  gap: 8px;
+}
+.clima-dia-temp span {
+  color: var(--texto-fraco);
+}
+
+.clima-dia-chuva {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+}
+
 @keyframes girar {
   to {
     transform: rotate(360deg);
@@ -610,7 +868,6 @@ textarea.entrada {
   }
 }
 
-/* ===== Responsivo ===== */
 @media (max-width: 640px) {
   .cabecalho-interno {
     padding: 10px 16px;
@@ -640,7 +897,6 @@ textarea.entrada {
     padding: 24px;
   }
 
-  /* Modal vira uma "folha" que sobe da parte de baixo da tela */
   .modal-fundo {
     place-items: end center;
     padding: 0;
@@ -657,5 +913,44 @@ textarea.entrada {
 
   .form-dica {
     display: none;
+  }
+
+  .abas {
+    align-self: stretch;
+  }
+
+  .aba {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .clima-form .btn {
+    padding: 0 14px;
+  }
+
+  .clima-cartao {
+    padding: 18px;
+  }
+
+  .clima-temperatura {
+    font-size: 2.75rem;
+  }
+
+  .clima-icone-grande {
+    width: 72px;
+    height: 72px;
+  }
+
+  .clima-detalhes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clima-previsao {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .clima-dia {
+    padding: 12px 6px;
   }
 }

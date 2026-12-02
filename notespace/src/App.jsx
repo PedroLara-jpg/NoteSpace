@@ -9,10 +9,11 @@ function App() {
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setCarregando(false);
-    });
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      .catch(() => setSession(null))
+      .finally(() => setCarregando(false));
 
     const {
       data: { subscription },
@@ -33,7 +34,6 @@ function App() {
   }
 
   if (session) {
-    // A key garante um painel "limpo" caso outro usuário entre.
     return <Dashboard key={session.user.id} usuario={session.user} />;
   }
 

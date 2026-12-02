@@ -10,4 +10,30 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
+function lerErroDaUrl() {
+  const consulta = new URLSearchParams(window.location.search);
+  const fragmento = new URLSearchParams(window.location.hash.slice(1));
+  const erro =
+    consulta.get('error_description') ??
+    fragmento.get('error_description') ??
+    consulta.get('error') ??
+    fragmento.get('error');
+
+  if (erro) {
+    window.history.replaceState(null, '', window.location.pathname);
+  }
+
+  return erro ? erro.replace(/\+/g, ' ') : null;
+}
+
+let erroAutenticacaoUrl = lerErroDaUrl();
+
+export function lerErroAutenticacaoUrl() {
+  return erroAutenticacaoUrl;
+}
+
+export function limparErroAutenticacaoUrl() {
+  erroAutenticacaoUrl = null;
+}
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);

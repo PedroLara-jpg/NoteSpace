@@ -13,9 +13,11 @@ import NoteCard from './NoteCard';
 import NoteForm from './NoteForm';
 import ConfirmDialog from './ConfirmDialog';
 import Toast from './Toast';
-import { IconeLogo, IconeMais } from './Icones';
+import Clima from './Clima';
+import { IconeLogo, IconeMais, IconeSolNuvem } from './Icones';
 
 export default function Dashboard({ usuario }) {
+  const [aba, setAba] = useState('notas');
   const [busca, setBusca] = useState('');
   const buscaAplicada = useDebounce(busca, 300);
 
@@ -38,7 +40,7 @@ export default function Dashboard({ usuario }) {
   const fecharToast = useCallback(() => setToast(null), []);
 
   useEffect(() => {
-    let ativo = true; 
+    let ativo = true;
     listarNotas(buscaAplicada)
       .then((dados) => {
         if (ativo) setResultado({ chave: chaveConsulta, notas: dados, erro: '' });
@@ -94,10 +96,16 @@ export default function Dashboard({ usuario }) {
 
   async function sair() {
     setSaindo(true);
-    const { error } = await supabase.auth.signOut();
 
-    if (error) {
-      mostrarToast('erro', `Não foi possível sair: ${error.message}`);
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        mostrarToast('erro', `Não foi possível sair: ${error.message}`);
+        setSaindo(false);
+      }
+    } catch {
+      mostrarToast('erro', 'Não foi possível sair. Verifique sua conexão.');
       setSaindo(false);
     }
   }
@@ -185,32 +193,83 @@ export default function Dashboard({ usuario }) {
 
   return (
     <>
-      <Header email={usuario.email} onSair={sair} saindo={saindo} />
+      <Header
+        email={usuario.email}
+        nome={usuario.user_metadata?.full_name ?? usuario.user_metadata?.name}
+        avatarUrl={usuario.user_metadata?.avatar_url}
+        onSair={sair}
+        saindo={saindo}
+      />
 
       <main className="painel">
-        <div className="painel-topo">
-          <div>
-            <h1 className="painel-titulo">Minhas anotações</h1>
-            <p className="painel-contagem">{textoContagem()}</p>
-          </div>
-
+        <nav className="abas" role="tablist" aria-label="Seções do NoteSpace">
           <button
             type="button"
-            className="btn btn-primario"
-            onClick={() => setFormulario({ nota: null })}
+            role="tab"
+            id="aba-notas"
+            aria-selected={aba === 'notas'}
+            aria-controls="painel-notas"
+            className={`aba${aba === 'notas' ? ' aba-ativa' : ''}`}
+            onClick={() => setAba('notas')}
           >
-            <IconeMais tamanho={16} />
-            Nova anotação
+            <IconeLogo tamanho={16} />
+            Anotações
           </button>
+          <button
+            type="button"
+            role="tab"
+            id="aba-clima"
+            aria-selected={aba === 'clima'}
+            aria-controls="painel-clima"
+            className={`aba${aba === 'clima' ? ' aba-ativa' : ''}`}
+            onClick={() => setAba('clima')}
+          >
+            <IconeSolNuvem tamanho={16} />
+            Clima
+          </button>
+        </nav>
+
+        <div
+          id="painel-clima"
+          role="tabpanel"
+          aria-labelledby="aba-clima"
+          className="painel-secao"
+          hidden={aba !== 'clima'}
+        >
+          <Clima usuarioId={usuario.id} />
         </div>
 
-        <SearchBar
-          valor={busca}
-          onChange={setBusca}
-          buscando={buscaPendente || (carregando && notas.length > 0)}
-        />
+        <div
+          id="painel-notas"
+          role="tabpanel"
+          aria-labelledby="aba-notas"
+          className="painel-secao"
+          hidden={aba !== 'notas'}
+        >
+          <div className="painel-topo">
+            <div>
+              <h1 className="painel-titulo">Minhas anotações</h1>
+              <p className="painel-contagem">{textoContagem()}</p>
+            </div>
 
-        {renderizarConteudo()}
+            <button
+              type="button"
+              className="btn btn-primario"
+              onClick={() => setFormulario({ nota: null })}
+            >
+              <IconeMais tamanho={16} />
+              Nova anotação
+            </button>
+          </div>
+
+          <SearchBar
+            valor={busca}
+            onChange={setBusca}
+            buscando={buscaPendente || (carregando && notas.length > 0)}
+          />
+
+          {renderizarConteudo()}
+        </div>
       </main>
 
       {formulario && (

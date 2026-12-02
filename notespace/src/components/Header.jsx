@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { IconeLogo, IconeSair } from './Icones';
 
 export function Marca() {
@@ -11,18 +12,32 @@ export function Marca() {
   );
 }
 
-export default function Header({ email, onSair, saindo }) {
+export default function Header({ email, nome, avatarUrl, onSair, saindo }) {
+  const [avatarFalhou, setAvatarFalhou] = useState(false);
+  const exibirFoto = avatarUrl && !avatarFalhou;
+  const identificacao = nome || email;
+
   return (
     <header className="cabecalho">
       <div className="cabecalho-interno">
         <Marca />
 
         <div className="usuario">
-          <span className="avatar" aria-hidden="true">
-            {email?.charAt(0)}
-          </span>
+          {exibirFoto ? (
+            <img
+              className="avatar"
+              src={avatarUrl}
+              alt=""
+              referrerPolicy="no-referrer"
+              onError={() => setAvatarFalhou(true)}
+            />
+          ) : (
+            <span className="avatar" aria-hidden="true">
+              {identificacao?.charAt(0)}
+            </span>
+          )}
           <span className="usuario-email" title={email}>
-            {email}
+            {identificacao}
           </span>
           <button
             type="button"
